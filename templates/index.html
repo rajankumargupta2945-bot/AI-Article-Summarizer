@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Article Summarizer</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        textarea { width: 100%; height: 200px; padding: 10px; margin-bottom: 10px; font-family: inherit; }
+        button { padding: 10px 20px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .summary-box { background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>TL;DR Article Summarizer</h1>
+    <p>Paste a long article or document below, and the AI will summarize it into 3 bullet points.</p>
+
+    <form action="/summarize" method="POST">
+        <textarea name="article_text" placeholder="Paste your massive wall of text here..." required></textarea><br>
+        <button type="submit">Summarize It!</button>
+    </form>
+
+    {% if summary %}
+        <div class="summary-box">
+            <h3>Your Summary:</h3>
+            <p>{{ summary }}</p>
+        </div>
+    {% endif %}
+
+</body>
+</html>
