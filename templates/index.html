@@ -2,31 +2,126 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Article Summarizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
     <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
-        textarea { width: 100%; height: 200px; padding: 10px; margin-bottom: 10px; font-family: inherit; }
-        button { padding: 10px 20px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        .summary-box { background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin-top: 20px; }
+        /* 1. Beautiful Gradient Background */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* This line creates the attractive gradient background */
+            background: linear-gradient(135deg, #8ec5fc 0%, #e0c3fc 100%); 
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* 2. The main white card */
+        .container {
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); /* Stronger drop shadow */
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 { text-align: center; color: #1a73e8; margin-top: 0; font-weight: 800; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; line-height: 1.5; }
+
+        textarea { 
+            width: 100%; height: 180px; padding: 15px; 
+            border: 2px solid #e1e5ea; border-radius: 10px; 
+            font-family: inherit; font-size: 15px;
+            resize: vertical; box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        textarea:focus { outline: none; border-color: #1a73e8; }
+
+        button { 
+            width: 100%; padding: 16px; 
+            background: linear-gradient(135deg, #1a73e8, #0056b3); 
+            color: white; border: none; border-radius: 10px; 
+            font-size: 16px; font-weight: 600; cursor: pointer; 
+            margin-top: 20px; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover { 
+            transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,115,232,0.3);
+        }
+
+        /* 3. Loading Spinner CSS */
+        #loading-spinner {
+            display: none; /* Hidden by default */
+            text-align: center;
+            margin-top: 20px;
+        }
+        .spinner {
+            border: 5px solid #f3f3f3; /* Light grey circle */
+            border-top: 5px solid #1a73e8; /* Blue spinning part */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loading-text { color: #1a73e8; font-weight: 600; margin-top: 15px; }
+
+        /* 4. The AI output box */
+        .summary-box { 
+            background-color: #f8f9fa; border-left: 5px solid #1a73e8; 
+            padding: 25px; border-radius: 0 10px 10px 0; margin-top: 35px; 
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        .summary-box h3 { margin-top: 0; color: #1a73e8; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
 
-    <h1>TL;DR Article Summarizer</h1>
-    <p>Paste a long article or document below, and the AI will summarize it into 3 bullet points.</p>
+    <div class="container">
+        <h1>TL;DR Summarizer</h1>
+        <p class="subtitle">Paste a massive wall of text below, and our AI will instantly boil it down into 3 simple bullet points.</p>
 
-    <form action="/summarize" method="POST">
-        <textarea name="article_text" placeholder="Paste your massive wall of text here..." required></textarea><br>
-        <button type="submit">Summarize It!</button>
-    </form>
+        <form action="/summarize" method="POST" onsubmit="showLoading()">
+            <textarea name="article_text" placeholder="Paste your long article, email, or document here..." required></textarea>
+            
+            <button type="submit" id="submit-btn">Summarize It!</button>
 
-    {% if summary %}
-        <div class="summary-box">
-            <h3>Your Summary:</h3>
-            <p>{{ summary }}</p>
-        </div>
-    {% endif %}
+            <div id="loading-spinner">
+                <div class="spinner"></div>
+                <div class="loading-text">AI is reading your text... this takes a few seconds!</div>
+            </div>
+        </form>
+
+        {% if summary %}
+            <div class="summary-box">
+                <h3>Here is your summary:</h3>
+                <p>{{ summary }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function showLoading() {
+            // Hide the button
+            document.getElementById('submit-btn').style.display = 'none';
+            // Show the spinner
+            document.getElementById('loading-spinner').style.display = 'block';
+        }
+    </script>
 
 </body>
 </html>
